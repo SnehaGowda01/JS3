@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATM Operations</title>
+</head>
+<body>
+    
+</body>
+</html><form>
+    <label>Account Number:</label>
+    <input type="text" id="account" name="account"><br>
+
+    <label>PIN:</label>
+    <input type="password" id="pin" name="pin"><br>
+
+    <label>Transaction:</label>
+    <select id="transaction" name="transaction">
+        <option value="deposit">Deposit</option>
+        <option value="withdrawal">Withdrawal</option>
+        <option value="balance">Balance Inquiry</option>
+    </select><br>
+
+    <label>Amount:</label>
+    <input type="text" id="amount" name="amount"><br><br>
+
+    <input type="button" value="Submit" onclick="submitTransaction()">
+    <h1 id="result"></h1>
+</form>
+
+<script>
+    let accountBal = 0;
+    let withdrawalCount = 0;
+
+    function submitTransaction() {
+        const account = document.getElementById("account").value;
+        const pin = document.getElementById("pin").value;
+        const transaction = document.getElementById("transaction").value;
+        const amount = parseInt(document.getElementById("amount").value) || 0;
+
+        if (pin !== "1234") {
+            alert("Invalid PIN.");
+            return;
+        }
+
+        if (transaction == 'deposit') {
+            if (amount % 100 !== 0) {
+                alert("Deposit amount must be in multiples of ₹100.");
+                return;
+            }
+            if (amount <= 0) {
+                alert("Please enter a valid deposit amount.");
+                return;
+            }
+            if (amount>50000) {
+               alert("Limit exceeds, You can Deposit only 50000 per day")
+               return;
+            }
+
+            accountBal += amount;
+            alert("Deposit successful! Current balance: ₹" + accountBal);
+        }
+        else if (transaction == 'withdrawal') {
+            if (amount % 100 !== 0) {
+                alert("Withdrawal amount must be in multiples of ₹100.");
+                return;
+            }
+            if (amount > accountBal) {
+                alert("Insufficient balance.");
+                return;
+            }
+            if (amount>20000){
+               alert("Limit exceeds, You can only withdraw 20000 per day")
+               return;
+            }
+
+             if (withdrawalCount >= 2) {
+                    alert("Today's withdrawal limit has been exceeded. You can only make 2 withdrawals per day.");
+                    return;
+                }
+            accountBal -= amount;
+            withdrawalCount++;
+            alert("Withdrawal successful! Current balance: ₹" + accountBal);
+        }
+        else if (transaction == 'balance') {
+            alert("Current balance: ₹" + accountBal);
+        }
+        else {
+            alert("Invalid transaction type.");
+        }
+    }
+</script>
